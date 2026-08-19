@@ -1,0 +1,1373 @@
+<title>Veld Studio</title>
+<meta name="description" content="Botanical design by Ryan Findley. Cape Town, South Africa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&display=swap">
+
+<style>
+/* ---------------------------------------------------------------
+   VELD STUDIO — prototype
+   Committed single-theme design: the site is a dark gallery room.
+   Every colour is painted explicitly so it holds on any host ground.
+   --------------------------------------------------------------- */
+
+:root {
+  --ground:      #0F110C;
+  --ground-2:    #171A13;
+  --bone:        #E9E7DC;
+  --bone-dim:    #A8AC9C;
+  --bone-faint:  #6B6F62;
+  --accent:      #A9B392;
+  --rule:        rgba(233, 231, 220, 0.14);
+  --rule-soft:   rgba(233, 231, 220, 0.07);
+
+  --display: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --text:    "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+  --t-wordmark: clamp(3.4rem, 14vw, 13rem);
+  --t-display:  clamp(2rem, 5.2vw, 4.25rem);
+  --t-title:    clamp(1.5rem, 2.6vw, 2.25rem);
+  --t-lead:     clamp(1.15rem, 1.7vw, 1.5rem);
+  --t-body:     1.0625rem;
+  --t-label:    0.6875rem;
+
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --rail:   clamp(3.5rem, 5vw, 5.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--bone);
+  font-family: var(--text);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, p, figure, ul, ol { margin: 0; }
+ul { padding: 0; list-style: none; }
+img, canvas { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* --- shared type roles ------------------------------------------------ */
+
+.label {
+  font-family: var(--text);
+  font-size: var(--t-label);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+
+.serif { font-family: var(--display); font-weight: 400; }
+
+.lead {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  max-width: 34ch;
+  text-wrap: balance;
+}
+
+.prose { max-width: 62ch; color: var(--bone-dim); }
+.prose p + p { margin-top: 1.1em; }
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* Copy the studio still has to confirm with Ryan. Marked, not invented. */
+.tbc {
+  color: var(--accent);
+  font-style: italic;
+  border-bottom: 1px dotted rgba(169, 179, 146, 0.5);
+}
+
+/* --- page frame ------------------------------------------------------- */
+
+.shell { padding: 0 var(--gutter); }
+
+.masthead {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.4rem var(--gutter);
+  background: linear-gradient(to bottom, var(--ground) 55%, rgba(15, 17, 12, 0));
+}
+
+.masthead__brand {
+  font-family: var(--text);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(1rem, 2.2vw, 2.2rem);
+}
+
+.nav__link {
+  position: relative;
+  font-size: var(--t-label);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  padding-bottom: 2px;
+  transition: color 0.35s ease;
+}
+.nav__link:hover { color: var(--bone); }
+
+.nav__link[aria-current="page"] { color: var(--bone); }
+.nav__link[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: -0.7rem;
+  top: 0.45em;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+}
+
+.nav__ig { color: var(--bone-faint); }
+.nav__ig:hover { color: var(--accent); }
+
+.nav__toggle {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 0.3rem 0;
+  color: var(--bone);
+  font-family: var(--text);
+  font-size: var(--t-label);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* --- views ------------------------------------------------------------ */
+
+.view { display: none; }
+.view.is-active { display: block; }
+
+.view__head {
+  display: grid;
+  gap: 1.5rem;
+  padding: calc(var(--rail) + 5rem) 0 clamp(3rem, 6vw, 6rem);
+  border-bottom: 1px solid var(--rule-soft);
+}
+.view__title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--t-display);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+/* --- hero ------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  min-height: min(100svh, 60rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: clamp(2.5rem, 6vh, 5rem);
+  overflow: hidden;
+}
+
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* the composition rises behind the type; a soft ground settles under it
+   so the wordmark and enquiry line stay legible through the stems */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 52%;
+  background: linear-gradient(to top, var(--ground) 6%, rgba(15, 17, 12, 0.78) 46%, rgba(15, 17, 12, 0) 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(1.5rem, 3vh, 2.75rem);
+}
+
+.wordmark {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--t-wordmark);
+  line-height: 0.84;
+  letter-spacing: -0.025em;
+  margin-left: -0.04em;
+}
+.wordmark span { display: block; }
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem clamp(1.5rem, 4vw, 3.5rem);
+  padding-top: clamp(1rem, 2vh, 1.75rem);
+  border-top: 1px solid var(--rule);
+}
+
+.hero__byline {
+  font-family: var(--display);
+  font-size: var(--t-lead);
+  font-style: italic;
+  color: var(--bone);
+}
+
+.hero__place { margin-right: auto; }
+
+/* --- buttons ---------------------------------------------------------- */
+
+.btn {
+  display: inline-block;
+  padding: 0.95em 1.9em;
+  background: var(--bone);
+  color: var(--ground);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border: 1px solid var(--bone);
+  cursor: pointer;
+  font-family: var(--text);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+.btn:hover { background: transparent; color: var(--bone); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--bone);
+  border-color: var(--rule);
+}
+.btn--ghost:hover { background: var(--bone); color: var(--ground); border-color: var(--bone); }
+
+/* --- the work index --------------------------------------------------- */
+
+.section { padding: clamp(4rem, 10vw, 9rem) 0; }
+.section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.index {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gutter);
+  row-gap: clamp(3.5rem, 8vw, 8rem);
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.plate { grid-column: 1 / -1; }
+
+.plate__frame {
+  position: relative;
+  aspect-ratio: var(--ar, 1);
+  background: radial-gradient(115% 85% at 50% 104%, #23271C 0%, #191C13 52%, #12150E 100%);
+  box-shadow: inset 0 0 0 1px var(--rule-soft);
+  overflow: hidden;
+}
+.plate__frame canvas { width: 100%; height: 100%; }
+
+.plate__tag {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.8rem;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bone-faint);
+}
+
+.plate__caption {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 0 1rem;
+  margin-top: 1.1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule);
+}
+.plate__no {
+  font-size: var(--t-label);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--bone-faint);
+  font-variant-numeric: tabular-nums;
+}
+.plate__title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--t-title);
+  line-height: 1.15;
+}
+.plate__where {
+  grid-column: 2;
+  font-size: 0.8125rem;
+  color: var(--bone-dim);
+  letter-spacing: 0.02em;
+}
+
+/* --- statement -------------------------------------------------------- */
+
+.statement {
+  padding: clamp(5rem, 12vw, 11rem) 0;
+  border-top: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+}
+.statement__line {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--t-display);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.statement__body {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gutter);
+  row-gap: 1.5rem;
+}
+.statement__body .prose { grid-column: 6 / -1; }
+
+/* --- disciplines ------------------------------------------------------ */
+
+.doors { display: grid; }
+
+.door {
+  display: grid;
+  grid-template-columns: 5rem 1fr auto;
+  align-items: baseline;
+  gap: 1rem 2rem;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
+  border-bottom: 1px solid var(--rule-soft);
+  transition: padding-left 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.door:first-child { border-top: 1px solid var(--rule-soft); }
+.door:hover { padding-left: 1.25rem; }
+.door:hover .door__name { color: var(--accent); }
+
+.door__name {
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  line-height: 1;
+  transition: color 0.4s ease;
+}
+.door__note { color: var(--bone-dim); font-size: 0.9375rem; max-width: 40ch; }
+.door__go { font-size: var(--t-label); letter-spacing: 0.2em; color: var(--bone-faint); }
+
+/* --- editorial two-column layouts ------------------------------------- */
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gutter);
+  row-gap: clamp(2rem, 4vw, 3rem);
+  padding: clamp(3.5rem, 7vw, 6.5rem) 0;
+}
+.split__aside { grid-column: 1 / span 4; }
+.split__main { grid-column: 6 / -1; }
+
+.spec { display: grid; gap: 0; }
+.spec__row {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.35rem 1.5rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--rule-soft);
+}
+.spec__row:last-child { border-bottom: 1px solid var(--rule-soft); }
+.spec__val { color: var(--bone-dim); }
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gutter);
+  row-gap: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+/* --- contact ---------------------------------------------------------- */
+
+.form { display: grid; gap: 1.75rem; max-width: 34rem; }
+
+.field { display: grid; gap: 0.55rem; }
+.field label { font-size: var(--t-label); letter-spacing: 0.2em; text-transform: uppercase; color: var(--bone-dim); }
+
+.field input,
+.field select,
+.field textarea {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--bone);
+  font-family: var(--text);
+  font-size: 1rem;
+  padding: 0.6rem 0;
+  border-radius: 0;
+  transition: border-color 0.3s ease;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus { border-bottom-color: var(--accent); outline: none; }
+.field textarea { resize: vertical; min-height: 6.5rem; }
+.field select option { background: var(--ground-2); color: var(--bone); }
+
+.form__note {
+  font-size: 0.8125rem;
+  color: var(--bone-faint);
+  max-width: 36ch;
+}
+
+.form__sent {
+  border-left: 1px solid var(--accent);
+  padding-left: 1rem;
+  color: var(--accent);
+  font-size: 0.9375rem;
+}
+
+.contact__details { display: grid; gap: 1.6rem; align-content: start; }
+.contact__item { display: grid; gap: 0.3rem; }
+.contact__value { font-family: var(--display); font-size: 1.375rem; }
+
+/* --- footer ----------------------------------------------------------- */
+
+.footer {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gutter);
+  row-gap: 2rem;
+  padding: clamp(3.5rem, 7vw, 6rem) 0 3rem;
+  border-top: 1px solid var(--rule);
+}
+.footer__mark { grid-column: 1 / span 5; }
+.footer__line {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  max-width: 24ch;
+}
+.footer__cols { grid-column: 7 / -1; display: flex; flex-wrap: wrap; gap: 2.5rem 4rem; }
+.footer__col { display: grid; gap: 0.5rem; align-content: start; }
+.footer__col a { font-size: 0.875rem; color: var(--bone-dim); transition: color 0.3s ease; }
+.footer__col a:hover { color: var(--bone); }
+.footer__fine {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 2.5rem;
+  font-size: 0.75rem;
+  color: var(--bone-faint);
+}
+
+/* --- reveal ----------------------------------------------------------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 1s cubic-bezier(0.2, 0.7, 0.2, 1), transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* --- wide screens ----------------------------------------------------- */
+
+@media (min-width: 60rem) {
+  .plate--a { grid-column: 1 / span 6; }
+  .plate--b { grid-column: 8 / span 5; padding-top: 9vw; }
+  .plate--c { grid-column: 2 / span 4; }
+  .plate--d { grid-column: 7 / span 6; padding-top: 4vw; }
+  .plate--e { grid-column: 1 / span 5; }
+  .plate--f { grid-column: 7 / span 5; padding-top: 7vw; }
+  .pair__item { grid-column: span 6; }
+  .pair__item:nth-child(2) { padding-top: 5vw; }
+}
+
+/* --- narrow ----------------------------------------------------------- */
+
+@media (max-width: 60rem) {
+  .statement__body .prose,
+  .split__aside,
+  .split__main,
+  .footer__mark,
+  .footer__cols,
+  .pair__item { grid-column: 1 / -1; }
+
+  .nav__toggle { display: block; }
+
+  .nav {
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.4rem;
+    padding: var(--gutter);
+    background: var(--ground);
+    transform: translateY(-101%);
+    transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .nav.is-open { transform: none; }
+  .nav__link { font-size: 1.5rem; letter-spacing: 0.1em; }
+  .nav__link[aria-current="page"]::before { left: -1rem; top: 0.7em; }
+
+  .door { grid-template-columns: 1fr; }
+  .door__go { display: none; }
+  .spec__row { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition-duration: 0.01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+
+<header class="masthead">
+  <a class="masthead__brand" href="#work">Veld Studio</a>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Primary">
+    <a class="nav__link" href="#work">Work</a>
+    <a class="nav__link" href="#spaces">Spaces</a>
+    <a class="nav__link" href="#events">Events</a>
+    <a class="nav__link" href="#editorial">Editorial</a>
+    <a class="nav__link" href="#ryan">Ryan</a>
+    <a class="nav__link" href="#contact">Contact</a>
+    <a class="nav__link nav__ig" href="https://instagram.com/" target="_blank" rel="noopener">Instagram &#8599;</a>
+  </nav>
+</header>
+
+<main class="shell" id="top">
+
+<!-- ============================ WORK / HOME ============================ -->
+<section class="view is-active" id="view-work" data-view="work">
+
+  <div class="hero">
+    <canvas class="hero__canvas" data-composition data-seed="7" data-mode="hero" aria-hidden="true"></canvas>
+    <div class="hero__inner">
+      <h1 class="wordmark"><span>Veld</span><span>Studio</span></h1>
+      <div class="hero__meta">
+        <p class="hero__byline">Botanical design by Ryan Findley</p>
+        <p class="label hero__place">Cape Town &middot; South Africa</p>
+        <a class="btn" href="#contact">Let&rsquo;s discuss</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section__head">
+      <h2 class="label">Selected work</h2>
+      <p class="label num">2024 &ndash; 2026</p>
+    </div>
+
+    <div class="index">
+      <figure class="plate plate--a reveal">
+        <div class="plate__frame" style="--ar: 0.76">
+          <canvas data-composition data-seed="118" aria-hidden="true"></canvas>
+          <span class="plate__tag">Plate 01 &middot; image to follow</span>
+        </div>
+        <figcaption class="plate__caption">
+          <span class="plate__no">01</span>
+          <h3 class="plate__title">Dune Grass, Suspended</h3>
+          <p class="plate__where">Hotel lobby, Camps Bay &middot; ongoing installation</p>
+        </figcaption>
+      </figure>
+
+      <figure class="plate plate--b reveal">
+        <div class="plate__frame" style="--ar: 1.32">
+          <canvas data-composition data-seed="204" aria-hidden="true"></canvas>
+          <span class="plate__tag">Plate 02 &middot; image to follow</span>
+        </div>
+        <figcaption class="plate__caption">
+          <span class="plate__no">02</span>
+          <h3 class="plate__title">Seed Pod Study</h3>
+          <p class="plate__where">Private residence, Bishopscourt</p>
+        </figcaption>
+      </figure>
+
+      <figure class="plate plate--c reveal">
+        <div class="plate__frame" style="--ar: 0.8">
+          <canvas data-composition data-seed="333" aria-hidden="true"></canvas>
+          <span class="plate__tag">Plate 03 &middot; image to follow</span>
+        </div>
+        <figcaption class="plate__caption">
+          <span class="plate__no">03</span>
+          <h3 class="plate__title">Protea, Deconstructed</h3>
+          <p class="plate__where">Fashion editorial &middot; botanical direction</p>
+        </figcaption>
+      </figure>
+
+      <figure class="plate plate--d reveal">
+        <div class="plate__frame" style="--ar: 1.18">
+          <canvas data-composition data-seed="461" aria-hidden="true"></canvas>
+          <span class="plate__tag">Plate 04 &middot; image to follow</span>
+        </div>
+        <figcaption class="plate__caption">
+          <span class="plate__no">04</span>
+          <h3 class="plate__title">Winter Branch</h3>
+          <p class="plate__where">Gallery opening, Woodstock</p>
+        </figcaption>
+      </figure>
+
+      <figure class="plate plate--e reveal">
+        <div class="plate__frame" style="--ar: 1.42">
+          <canvas data-composition data-seed="577" aria-hidden="true"></canvas>
+          <span class="plate__tag">Plate 05 &middot; image to follow</span>
+        </div>
+        <figcaption class="plate__caption">
+          <span class="plate__no">05</span>
+          <h3 class="plate__title">A Table of Dried Things</h3>
+          <p class="plate__where">Private dinner, Franschhoek</p>
+        </figcaption>
+      </figure>
+
+      <figure class="plate plate--f reveal">
+        <div class="plate__frame" style="--ar: 0.72">
+          <canvas data-composition data-seed="689" aria-hidden="true"></canvas>
+          <span class="plate__tag">Plate 06 &middot; image to follow</span>
+        </div>
+        <figcaption class="plate__caption">
+          <span class="plate__no">06</span>
+          <h3 class="plate__title">Fynbos Wall</h3>
+          <p class="plate__where">Retail interior, Cape Town CBD</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="statement">
+    <p class="statement__line">Flowers are only part of it.</p>
+    <div class="statement__body">
+      <div class="prose">
+        <p>Ryan works with shape, movement, texture, contrast and repetition &mdash; using flowers, foliage, dried botanicals, branches, seed pods, wood and whatever else the composition demands.</p>
+        <p>Each piece responds to its surroundings. No formulas. No two pieces quite the same.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section__head">
+      <h2 class="label">Practice</h2>
+      <p class="label">Three ways to work together</p>
+    </div>
+    <div class="doors">
+      <a class="door" href="#spaces">
+        <span class="label num">01</span>
+        <span>
+          <span class="door__name serif">Spaces</span>
+          <span class="door__note" style="display:block; margin-top:.6rem">Ongoing botanical programmes for hotels, restaurants, retail and private interiors.</span>
+        </span>
+        <span class="door__go">View &#8594;</span>
+      </a>
+      <a class="door" href="#events">
+        <span class="label num">02</span>
+        <span>
+          <span class="door__name serif">Events</span>
+          <span class="door__note" style="display:block; margin-top:.6rem">Compositions built for a single room and a single evening.</span>
+        </span>
+        <span class="door__go">View &#8594;</span>
+      </a>
+      <a class="door" href="#editorial">
+        <span class="label num">03</span>
+        <span>
+          <span class="door__name serif">Editorial</span>
+          <span class="door__note" style="display:block; margin-top:.6rem">Botanical direction for fashion, advertising, galleries and set.</span>
+        </span>
+        <span class="door__go">View &#8594;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SPACES ============================== -->
+<section class="view" id="view-spaces" data-view="spaces">
+  <div class="view__head">
+    <p class="label">01 &mdash; Practice</p>
+    <h2 class="view__title">Spaces</h2>
+    <p class="lead">Botanical programmes for rooms that people return to. Read once, composed continuously, changed with the season.</p>
+  </div>
+
+  <div class="split">
+    <div class="split__aside"><p class="label">The approach</p></div>
+    <div class="split__main prose">
+      <p>A room is not a vase. Before anything is cut, Ryan reads the space &mdash; its light through the day, its ceiling height, its materials, the path people walk through it, and the hours it is actually used.</p>
+      <p>What follows is a composition language for that specific room: a palette, a set of forms, a scale. Individual installations change; the language holds. Over a year, a space develops a botanical character of its own rather than a rotating series of arrangements.</p>
+      <p>Dried and structural material carries much of the work, which means longer life, less waste and a presence that holds up between installs.</p>
+    </div>
+  </div>
+
+  <div class="pair">
+    <figure class="pair__item plate reveal">
+      <div class="plate__frame" style="--ar: 1.3">
+        <canvas data-composition data-seed="812" aria-hidden="true"></canvas>
+        <span class="plate__tag">Image to follow</span>
+      </div>
+      <figcaption class="plate__caption">
+        <span class="plate__no">&mdash;</span>
+        <h3 class="plate__title">Lobby, weekly rhythm</h3>
+        <p class="plate__where">Hospitality &middot; Camps Bay</p>
+      </figcaption>
+    </figure>
+    <figure class="pair__item plate reveal">
+      <div class="plate__frame" style="--ar: 1.3">
+        <canvas data-composition data-seed="907" aria-hidden="true"></canvas>
+        <span class="plate__tag">Image to follow</span>
+      </div>
+      <figcaption class="plate__caption">
+        <span class="plate__no">&mdash;</span>
+        <h3 class="plate__title">Counter and window</h3>
+        <p class="plate__where">Retail interior &middot; CBD</p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="split">
+    <div class="split__aside"><p class="label">How it runs</p></div>
+    <div class="split__main">
+      <div class="spec">
+        <div class="spec__row"><p class="label">Suited to</p><p class="spec__val">Hotels, restaurants, bars, retail, galleries, showrooms, private interiors.</p></div>
+        <div class="spec__row"><p class="label">Rhythm</p><p class="spec__val">Weekly, fortnightly or monthly installs, agreed up front.</p></div>
+        <div class="spec__row"><p class="label">Starts with</p><p class="spec__val">A site visit and a written proposal &mdash; palette, forms, scale, cadence.</p></div>
+        <div class="spec__row"><p class="label">Engagement</p><p class="spec__val">Monthly retainer. <span class="tbc">Entry level to confirm with Ryan.</span></p></div>
+      </div>
+      <p style="margin-top:2.5rem"><a class="btn btn--ghost" href="#contact">Enquire about a space</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== EVENTS ============================== -->
+<section class="view" id="view-events" data-view="events">
+  <div class="view__head">
+    <p class="label">02 &mdash; Practice</p>
+    <h2 class="view__title">Events</h2>
+    <p class="lead">One room, one evening, one composition. Built for the space it stands in and not repeated.</p>
+  </div>
+
+  <div class="split">
+    <div class="split__aside"><p class="label">The approach</p></div>
+    <div class="split__main prose">
+      <p>Weddings, private dinners, launches and brand activations. Each begins with the venue rather than a catalogue &mdash; what the room already gives you, and what it needs.</p>
+      <p>Work runs to the scale the evening asks for: a single sculptural piece holding a room, a long table treated end to end, suspended structures, entrance and threshold pieces, or botanical detail worn and carried.</p>
+      <p>Ryan takes a limited number of events a year so that each one can be designed rather than delivered.</p>
+    </div>
+  </div>
+
+  <div class="pair">
+    <figure class="pair__item plate reveal">
+      <div class="plate__frame" style="--ar: 0.85">
+        <canvas data-composition data-seed="1024" aria-hidden="true"></canvas>
+        <span class="plate__tag">Image to follow</span>
+      </div>
+      <figcaption class="plate__caption">
+        <span class="plate__no">&mdash;</span>
+        <h3 class="plate__title">Long table, dried and green</h3>
+        <p class="plate__where">Private dinner &middot; Winelands</p>
+      </figcaption>
+    </figure>
+    <figure class="pair__item plate reveal">
+      <div class="plate__frame" style="--ar: 0.85">
+        <canvas data-composition data-seed="1139" aria-hidden="true"></canvas>
+        <span class="plate__tag">Image to follow</span>
+      </div>
+      <figcaption class="plate__caption">
+        <span class="plate__no">&mdash;</span>
+        <h3 class="plate__title">Suspended structure</h3>
+        <p class="plate__where">Launch &middot; Cape Town</p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="split">
+    <div class="split__aside"><p class="label">How it runs</p></div>
+    <div class="split__main">
+      <div class="spec">
+        <div class="spec__row"><p class="label">Suited to</p><p class="spec__val">Weddings, private dinners, product launches, brand activations, openings.</p></div>
+        <div class="spec__row"><p class="label">Lead time</p><p class="spec__val"><span class="tbc">To confirm with Ryan</span> &mdash; typically several months for weddings.</p></div>
+        <div class="spec__row"><p class="label">Starts with</p><p class="spec__val">A conversation, then a visual proposal against the venue.</p></div>
+        <div class="spec__row"><p class="label">Engagement</p><p class="spec__val">Project fee, quoted per event. <span class="tbc">Minimum to confirm.</span></p></div>
+      </div>
+      <p style="margin-top:2.5rem"><a class="btn btn--ghost" href="#contact">Enquire about an event</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= EDITORIAL ============================= -->
+<section class="view" id="view-editorial" data-view="editorial">
+  <div class="view__head">
+    <p class="label">03 &mdash; Practice</p>
+    <h2 class="view__title">Editorial</h2>
+    <p class="lead">Botanical direction for image-making. Fashion, advertising, set, gallery and commercial collaboration.</p>
+  </div>
+
+  <div class="split">
+    <div class="split__aside"><p class="label">The approach</p></div>
+    <div class="split__main prose">
+      <p>Botanical material behaves differently in front of a lens. Scale reads flatter, texture reads harder, and colour that works in a room can collapse on a set. Ryan builds for the frame &mdash; and for how long the frame takes.</p>
+      <p>The work covers set and prop building, wearable and worn botanical pieces, sculptural forms for still life, and full botanical art direction alongside a photographer, stylist or creative director.</p>
+      <p>Available for commission, collaboration and gallery projects. Ryan works with agencies, publications, brands and independent image-makers.</p>
+    </div>
+  </div>
+
+  <div class="pair">
+    <figure class="pair__item plate reveal">
+      <div class="plate__frame" style="--ar: 0.78">
+        <canvas data-composition data-seed="1276" aria-hidden="true"></canvas>
+        <span class="plate__tag">Image to follow</span>
+      </div>
+      <figcaption class="plate__caption">
+        <span class="plate__no">&mdash;</span>
+        <h3 class="plate__title">Worn botanical form</h3>
+        <p class="plate__where">Fashion editorial</p>
+      </figcaption>
+    </figure>
+    <figure class="pair__item plate reveal">
+      <div class="plate__frame" style="--ar: 0.78">
+        <canvas data-composition data-seed="1401" aria-hidden="true"></canvas>
+        <span class="plate__tag">Image to follow</span>
+      </div>
+      <figcaption class="plate__caption">
+        <span class="plate__no">&mdash;</span>
+        <h3 class="plate__title">Still life, seed and wood</h3>
+        <p class="plate__where">Advertising &middot; set build</p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="split">
+    <div class="split__aside"><p class="label">How it runs</p></div>
+    <div class="split__main">
+      <div class="spec">
+        <div class="spec__row"><p class="label">Suited to</p><p class="spec__val">Fashion and interiors publications, agencies, brands, galleries, film and stills sets.</p></div>
+        <div class="spec__row"><p class="label">Scope</p><p class="spec__val">Botanical direction, set and prop build, wearable pieces, on-set standby.</p></div>
+        <div class="spec__row"><p class="label">Starts with</p><p class="spec__val">A brief, references and shoot dates.</p></div>
+        <div class="spec__row"><p class="label">Engagement</p><p class="spec__val">Day rate or project fee. <span class="tbc">Rate card to confirm.</span></p></div>
+      </div>
+      <p style="margin-top:2.5rem"><a class="btn btn--ghost" href="#contact">Commission a project</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== RYAN =============================== -->
+<section class="view" id="view-ryan" data-view="ryan">
+  <div class="view__head">
+    <p class="label">The studio</p>
+    <h2 class="view__title">Ryan Findley</h2>
+    <p class="lead">Veld Studio is a botanical practice of one, working out of Cape Town.</p>
+  </div>
+
+  <div class="split">
+    <div class="split__aside">
+      <figure class="plate reveal">
+        <div class="plate__frame" style="--ar: 0.82">
+          <canvas data-composition data-seed="1555" aria-hidden="true"></canvas>
+          <span class="plate__tag">Portrait to follow</span>
+        </div>
+      </figure>
+    </div>
+    <div class="split__main prose">
+      <p>Ryan Findley works with shape, movement, texture, contrast and repetition. Flowers are one material among several &mdash; foliage, dried botanicals, branches, seed pods, wood, and whatever the composition demands.</p>
+      <p>The name comes from the veld: open, dry, unarranged country where structure and restraint do more than abundance. Much of the studio&rsquo;s material sits closer to that landscape than to a flower market.</p>
+      <p>Every piece is made by Ryan. Nothing is templated, and the studio deliberately holds a small number of commitments at a time so each one gets the attention it needs.</p>
+      <p class="tbc">Training, background and career history to come from Ryan &mdash; this section is written to hold his own words, not invented ones.</p>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="split__aside"><p class="label">Working with the studio</p></div>
+    <div class="split__main">
+      <div class="spec">
+        <div class="spec__row"><p class="label">Based in</p><p class="spec__val">Cape Town, South Africa. Travels for work.</p></div>
+        <div class="spec__row"><p class="label">Practice</p><p class="spec__val">Spaces, events and editorial &mdash; not a retail florist. No shop, no daily bouquets, no delivery service.</p></div>
+        <div class="spec__row"><p class="label">Capacity</p><p class="spec__val">A limited number of retainers and commissions at any time.</p></div>
+        <div class="spec__row"><p class="label">Selected in</p><p class="spec__val"><span class="tbc">Press, stockists and collaborators to confirm.</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CONTACT ============================== -->
+<section class="view" id="view-contact" data-view="contact">
+  <div class="view__head">
+    <p class="label">Enquiries</p>
+    <h2 class="view__title">Let&rsquo;s discuss</h2>
+    <p class="lead">Tell Ryan what the space or the occasion is, and roughly when. He replies to every enquiry himself.</p>
+  </div>
+
+  <div class="split">
+    <div class="split__aside">
+      <div class="contact__details">
+        <div class="contact__item">
+          <p class="label">Email</p>
+          <a class="contact__value" href="mailto:hello@veldstudio.co.za">hello@veldstudio.co.za</a>
+        </div>
+        <div class="contact__item">
+          <p class="label">Instagram</p>
+          <a class="contact__value" href="https://instagram.com/" target="_blank" rel="noopener">@veldstudio &#8599;</a>
+        </div>
+        <div class="contact__item">
+          <p class="label">Studio</p>
+          <p class="contact__value">Cape Town<br>South Africa</p>
+        </div>
+        <p class="tbc" style="font-size:.8125rem">Address, phone number and Instagram handle to confirm.</p>
+      </div>
+    </div>
+
+    <div class="split__main">
+      <form class="form" id="enquiry" novalidate>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="f-type">What is it for</label>
+          <select id="f-type" name="type">
+            <option>A space &mdash; ongoing</option>
+            <option>An event &mdash; one occasion</option>
+            <option>Editorial or commercial</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-when">Where and when</label>
+          <input id="f-when" name="when" type="text" placeholder="Venue or suburb, and the date if you have one">
+        </div>
+        <div class="field">
+          <label for="f-message">Tell Ryan about it</label>
+          <textarea id="f-message" name="message" rows="4"></textarea>
+        </div>
+        <div>
+          <button class="btn" type="submit">Send enquiry</button>
+          <p class="form__note" style="margin-top:1rem">Prototype &mdash; this form is not yet connected to an inbox.</p>
+        </div>
+      </form>
+      <p class="form__sent" id="sent" hidden>Thank you. In the live site this enquiry would reach the studio inbox &mdash; nothing has been sent from this prototype.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer shell">
+  <div class="footer__mark">
+    <p class="masthead__brand">Veld Studio</p>
+    <p class="footer__line" style="margin-top:1.25rem">Botanical compositions for spaces, people and occasions.</p>
+  </div>
+  <div class="footer__cols">
+    <div class="footer__col">
+      <p class="label">Practice</p>
+      <a href="#spaces">Spaces</a>
+      <a href="#events">Events</a>
+      <a href="#editorial">Editorial</a>
+    </div>
+    <div class="footer__col">
+      <p class="label">Studio</p>
+      <a href="#work">Work</a>
+      <a href="#ryan">Ryan</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer__col">
+      <p class="label">Elsewhere</p>
+      <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram &#8599;</a>
+      <a href="mailto:hello@veldstudio.co.za">hello@veldstudio.co.za</a>
+    </div>
+  </div>
+  <div class="footer__fine">
+    <p>&copy; Veld Studio &middot; Cape Town, South Africa</p>
+    <p>veldstudio.co.za</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var BONE = "233, 231, 220";
+  var ACCENT = "169, 179, 146";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* --- deterministic randomness ---------------------------------------
+     Every plate carries its own seed, so a composition is always the same
+     composition -- but no two seeds grow the same way.                  */
+
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* --- growing a stem -------------------------------------------------- */
+
+  var TERMINALS = ["pod", "umbel", "spike", "seedhead", "bloom", "bare", "pod", "bare", "seedhead", "umbel"];
+
+  /* A stem is a quadratic curve from a base point to a tip placed inside
+     the frame. Arranged, not wandering -- the way a real composition is
+     built -- and always contained by the plate it sits in.             */
+
+  function growStem(bx, by, tx, ty, bend, opts) {
+    var dx = tx - bx;
+    var dy = ty - by;
+    var cx = (bx + tx) / 2 - dy * bend;
+    var cy = (by + ty) / 2 + dx * bend;
+    var steps = 28;
+    var pts = [];
+
+    for (var i = 0; i <= steps; i++) {
+      var t = i / steps;
+      var u = 1 - t;
+      pts.push({
+        x: u * u * bx + 2 * u * t * cx + t * t * tx,
+        y: u * u * by + 2 * u * t * cy + t * t * ty,
+        t: t
+      });
+    }
+
+    var last = pts[steps];
+    var prev = pts[steps - 1];
+    opts.pts = pts;
+    opts.angle = Math.atan2(last.y - prev.y, last.x - prev.x);
+    return opts;
+  }
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function compose(seed, w, h, mode) {
+    var r = rng(seed);
+    var stems = [];
+    var isHero = mode === "hero";
+    var count = isHero ? 12 + Math.floor(r() * 6) : 8 + Math.floor(r() * 5);
+    var fan = isHero ? 0.98 : 0.78;
+    var foot = isHero ? 0.86 : 0.36;
+    var wander = isHero ? 0.54 : 0.3;
+    var short = Math.min(w, h);
+    var pad = short * 0.14;
+
+    for (var i = 0; i < count; i++) {
+      var f = (i + 0.5) / count - 0.5;
+      var bx = w * (0.5 + (f + (r() - 0.5) / count) * foot);
+      var by = h + 8;
+      var tx = clamp(w * (0.5 + (f + (r() - 0.5) * wander) * fan), pad, w - pad);
+      var reach = 0.32 + r() * 0.6;
+      var ty = clamp(h - (h - pad) * reach, pad, h * 0.92);
+      var accent = r() < 0.22;
+
+      stems.push(
+        growStem(bx, by, tx, ty, (r() - 0.5) * 0.13, {
+          weight: 0.55 + r() * 1.05,
+          accent: accent,
+          alpha: 0.34 + r() * 0.42,
+          terminal: TERMINALS[Math.floor(r() * TERMINALS.length)],
+          scale: clamp(short * 0.045 + r() * short * 0.055, 6, 24)
+        })
+      );
+
+      /* a stem occasionally throws a shorter side branch */
+      if (r() < 0.4) {
+        var parent = stems[stems.length - 1];
+        var from = parent.pts[Math.floor(28 * (0.3 + r() * 0.35))];
+        var side = r() < 0.5 ? -1 : 1;
+        stems.push(
+          growStem(
+            from.x,
+            from.y,
+            clamp(from.x + side * short * (0.07 + r() * 0.13), pad, w - pad),
+            clamp(from.y - short * (0.09 + r() * 0.18), pad, h),
+            side * (0.16 + r() * 0.2),
+            {
+              weight: 0.4 + r() * 0.45,
+              accent: accent && r() < 0.5,
+              alpha: 0.26 + r() * 0.3,
+              terminal: TERMINALS[Math.floor(r() * TERMINALS.length)],
+              scale: clamp(short * 0.03 + r() * short * 0.035, 5, 15)
+            }
+          )
+        );
+      }
+    }
+    return stems;
+  }
+
+  /* --- rendering -------------------------------------------------------- */
+
+  function stroke(ctx, stem, alphaMul) {
+    return (stem.accent ? "rgba(" + ACCENT + ", " : "rgba(" + BONE + ", ") +
+      (stem.alpha * alphaMul).toFixed(3) + ")";
+  }
+
+  function drawTerminal(ctx, stem, color) {
+    var tip = stem.pts[stem.pts.length - 1];
+    var a = stem.angle;
+    var s = stem.scale;
+    ctx.save();
+    ctx.translate(tip.x, tip.y);
+    ctx.rotate(a + Math.PI / 2);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 0.7;
+
+    var i;
+    switch (stem.terminal) {
+      case "pod":
+        ctx.beginPath();
+        ctx.ellipse(0, -s * 0.45, s * 0.2, s * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        break;
+      case "umbel":
+        for (i = 0; i < 9; i++) {
+          var ang = -Math.PI / 2 + (i / 8 - 0.5) * 2.1;
+          var rx = Math.cos(ang) * s;
+          var ry = Math.sin(ang) * s;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(rx, ry);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(rx, ry, 1.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        break;
+      case "spike":
+        for (i = 0; i < 12; i++) {
+          var t = i / 11;
+          var yy = -t * s * 1.2;
+          var ww = (1 - t) * s * 0.32 + 1;
+          ctx.beginPath();
+          ctx.moveTo(-ww, yy);
+          ctx.lineTo(ww, yy);
+          ctx.stroke();
+        }
+        break;
+      case "seedhead":
+        for (i = 0; i < 14; i++) {
+          var an = (i / 14) * Math.PI * 2;
+          var rr = s * 0.42 * (0.55 + ((i * 37) % 10) / 22);
+          ctx.beginPath();
+          ctx.arc(Math.cos(an) * rr, -s * 0.4 + Math.sin(an) * rr, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        break;
+      case "bloom":
+        for (i = 0; i < 5; i++) {
+          ctx.beginPath();
+          ctx.ellipse(0, -s * 0.4, s * 0.16, s * 0.5, (i / 5) * Math.PI, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        break;
+      default:
+        break;
+    }
+    ctx.restore();
+  }
+
+  function render(ctx, stems, w, h, progress) {
+    ctx.clearRect(0, 0, w, h);
+    ctx.lineCap = "round";
+
+    for (var s = 0; s < stems.length; s++) {
+      var stem = stems[s];
+      var stagger = s / stems.length;
+      var local = (progress - stagger * 0.35) / 0.65;
+      if (local <= 0) continue;
+      if (local > 1) local = 1;
+
+      var color = stroke(ctx, stem, 1);
+      var upto = Math.max(1, Math.floor(stem.pts.length * local));
+
+      ctx.strokeStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(stem.pts[0].x, stem.pts[0].y);
+      for (var i = 1; i < upto; i++) {
+        ctx.lineWidth = stem.weight * (1 - stem.pts[i].t * 0.6);
+        ctx.lineTo(stem.pts[i].x, stem.pts[i].y);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(stem.pts[i].x, stem.pts[i].y);
+      }
+
+      if (local >= 1) drawTerminal(ctx, stem, color);
+    }
+  }
+
+  /* --- canvas lifecycle -------------------------------------------------- */
+
+  function paint(canvas) {
+    var box = canvas.getBoundingClientRect();
+    if (box.width < 4 || box.height < 4) return false;
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.round(box.width);
+    var h = Math.round(box.height);
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var seed = parseInt(canvas.getAttribute("data-seed"), 10) || 1;
+    var mode = canvas.getAttribute("data-mode") || "plate";
+    var stems = compose(seed, w, h, mode);
+
+    if (reduced) {
+      render(ctx, stems, w, h, 1);
+      canvas.dataset.painted = "1";
+      return true;
+    }
+
+    var start = null;
+    var span = mode === "hero" ? 2600 : 1500;
+    function frame(now) {
+      if (start === null) start = now;
+      var p = Math.min(1, (now - start) / span);
+      var eased = 1 - Math.pow(1 - p, 3);
+      render(ctx, stems, w, h, eased);
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    canvas.dataset.painted = "1";
+    return true;
+  }
+
+  function paintActive() {
+    var active = document.querySelector(".view.is-active");
+    if (!active) return;
+    var list = active.querySelectorAll("canvas[data-composition]");
+    for (var i = 0; i < list.length; i++) {
+      if (!list[i].dataset.painted) paint(list[i]);
+    }
+  }
+
+  var resizeTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      var all = document.querySelectorAll("canvas[data-composition]");
+      for (var i = 0; i < all.length; i++) delete all[i].dataset.painted;
+      paintActive();
+    }, 220);
+  });
+
+  /* --- reveal on scroll -------------------------------------------------- */
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -12% 0px" }
+    );
+    document.querySelectorAll(".reveal").forEach(function (el) {
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function (el) {
+      el.classList.add("is-in");
+    });
+  }
+
+  /* --- routing ----------------------------------------------------------- */
+
+  var views = document.querySelectorAll("[data-view]");
+  var links = document.querySelectorAll(".nav__link");
+  var nav = document.getElementById("nav");
+  var toggle = document.querySelector(".nav__toggle");
+
+  function route(initial) {
+    var name = (location.hash || "#work").slice(1);
+    if (!document.getElementById("view-" + name)) name = "work";
+
+    views.forEach(function (v) {
+      v.classList.toggle("is-active", v.dataset.view === name);
+    });
+    links.forEach(function (a) {
+      if (a.getAttribute("href") === "#" + name) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+
+    nav.classList.remove("is-open");
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+
+    if (!initial) window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    requestAnimationFrame(paintActive);
+  }
+
+  window.addEventListener("hashchange", function () {
+    route(false);
+  });
+
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.textContent = open ? "Close" : "Menu";
+      document.body.style.overflow = open ? "hidden" : "";
+    });
+  }
+
+  /* --- enquiry form (prototype) ------------------------------------------ */
+
+  var form = document.getElementById("enquiry");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      form.hidden = true;
+      document.getElementById("sent").hidden = false;
+    });
+  }
+
+  route(true);
+})();
+</script>
